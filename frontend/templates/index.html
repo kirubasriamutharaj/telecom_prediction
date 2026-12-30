@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telecom Customer Churn Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">TELECOM AI</div>
+
+        <nav>
+            Customer Churn Prediction
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>Telecom Customer Churn Prediction</h1>
+
+        <p>
+            Predict customer retention using Machine Learning Algorithms
+        </p>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- CUSTOMER INFORMATION FORM -->
+
+        <form action="/predict" method="POST">
+
+            <h2>Customer Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>State</label>
+                    <input type="text"
+                           name="State"
+                           maxlength="2"
+                           placeholder="CA"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Length</label>
+                    <input type="number"
+                           name="Account length"
+                           min="0"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Area Code</label>
+                    <input type="number"
+                           name="Area code"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>International Plan</label>
+                    <select name="International plan">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Voice Mail Plan</label>
+                    <select name="Voice mail plan">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Voice Mail Messages</label>
+                    <input type="number"
+                           name="Number vmail messages"
+                           min="0"
+                           value="0"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Day Minutes</label>
+                    <input type="number"
+                           step="any"
+                           name="Total day minutes"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Day Calls</label>
+                    <input type="number"
+                           name="Total day calls"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Day Charge</label>
+                    <input type="number"
+                           step="any"
+                           name="Total day charge"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Evening Minutes</label>
+                    <input type="number"
+                           step="any"
+                           name="Total eve minutes"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Evening Calls</label>
+                    <input type="number"
+                           name="Total eve calls"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Evening Charge</label>
+                    <input type="number"
+                           step="any"
+                           name="Total eve charge"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Night Minutes</label>
+                    <input type="number"
+                           step="any"
+                           name="Total night minutes"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Night Calls</label>
+                    <input type="number"
+                           name="Total night calls"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Night Charge</label>
+                    <input type="number"
+                           step="any"
+                           name="Total night charge"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>International Minutes</label>
+                    <input type="number"
+                           step="any"
+                           name="Total intl minutes"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>International Calls</label>
+                    <input type="number"
+                           name="Total intl calls"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>International Charge</label>
+                    <input type="number"
+                           step="any"
+                           name="Total intl charge"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Customer Service Calls</label>
+                    <input type="number"
+                           name="Customer service calls"
+                           required>
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION BUTTON -->
+
+            <button type="submit" class="predict-btn">
+                Predict Customer Churn
+            </button>
+
+        </form>
+
+
+        <!-- PREDICTION RESULTS -->
+
+        {% if results %}
+
+        <section class="results">
+
+            <h2>Prediction Results</h2>
+
+            <div class="result-grid">
+
+                {% for model, prediction in results.items() %}
+
+                <div class="result-card">
+
+                    <h3>{{ model }}</h3>
+
+                    <p class="{{ 'churn' if prediction == 'Churn' else 'stay' }}">
+                        {{ prediction }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Telecom Customer Churn Prediction |
+        Machine Learning Project
+    </footer>
+
+</body>
+
+</html>
