@@ -1,0 +1,132 @@
+# 📱 Telecom Customer Churn Prediction
+
+## 📌 Project Overview
+
+Telecom Customer Churn Prediction is a Machine Learning-based web application that predicts whether a telecom customer is likely to leave the service (Churn) or continue using it (Stay).
+
+The system uses three Machine Learning algorithms to analyze customer information and generate predictions through a user-friendly web interface.
+
+## 🎯 Project Objectives
+
+- Predict customer churn using Machine Learning.
+- Analyze customer usage and service-related information.
+- Compare predictions from three ML algorithms.
+- Provide an easy-to-use web application for customer churn prediction.
+
+## 🛠️ Technologies Used
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+
+**Backend**
+- Python
+- Flask
+
+**Machine Learning**
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
+
+## 🤖 Machine Learning Algorithms
+
+This project uses three Machine Learning models:
+
+1. **K-Nearest Neighbors (KNN)**
+2. **Support Vector Machine (SVM)**
+3. **Decision Tree Classifier**
+
+Each model independently predicts whether a customer will stay or churn.
+
+## 📂 Project Structure
+
+```text
+telecom/
+│
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── models/
+│       ├── knn.joblib
+│       ├── svm.joblib
+│       └── decision_tree.joblib
+│
+├── frontend/
+│   ├── templates/
+│   │   └── index.html
+│   │
+│   └── static/
+│       ├── CSS/
+│       │   └── style.css
+│       └── js/
+│           └── script.js
+│
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd telecom
+```
+
+### 3. Install Required Libraries
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### 4. Run the Flask Application
+
+```bash
+python backend/app.py
+```
+
+### 5. Open the Website
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🔍 How It Works
+
+1. Open the Telecom Customer Churn Prediction website.
+2. Enter the customer's details in the input form.
+3. Submit the information.
+4. The Flask backend receives the customer data.
+5. The three trained ML models process the input.
+6. The website displays the prediction results from KNN, SVM, and Decision Tree.
+
+## 📊 Prediction Results
+
+The application provides two possible prediction outcomes:
+
+- **Stay:** The customer is predicted to continue using the telecom service.
+- **Churn:** The customer is predicted to leave the telecom service.
+
+## 🚀 Future Enhancements
+
+- Improve model prediction performance.
+- Add customer churn analysis dashboards.
+- Include additional Machine Learning algorithms.
+- Deploy the application online.
+
+## 👩‍💻 Author
+
+**Kiruba A**
+
+## 📄 License
+
+This project is developed for educational and learning purposes.
